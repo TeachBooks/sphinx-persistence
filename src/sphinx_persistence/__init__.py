@@ -1,7 +1,7 @@
 """Client-side persistence for interactive books built with Sphinx.
 
 Auto-saves a reader's work (form inputs, quiz answers, live-code cell source,
-bespoke raw-HTML activities) to the browser's localStorage and restores it on
+raw HTML activities) to the browser's localStorage and restores it on
 reload, with Export, Import and Reset actions docked into the article
 header. Everything is client-side: no server, no accounts, no third-party
 services.
@@ -17,7 +17,7 @@ Saving:
 - ``persistence_code_cells`` (bool, True): save live-code (thebe) cell source.
 - ``persistence_questions`` (bool, True): save TeachBooks-Questions answers.
 - ``persistence_activities`` (bool, True): record & replay clicks inside
-  bespoke ``{raw} html`` activities.
+  ``{raw} html`` activities.
 
 Header toolbar:
 

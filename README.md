@@ -4,7 +4,7 @@ This extension saves your readers' work in a Jupyter Book, TeachBooks or Sphinx 
 
 Without it, everything a reader does in an interactive book is lost when they refresh or close the page. This includes quiz answers, code they edited and exercises they filled in. With this extension, all of it comes back when the reader returns, even days later. The extension stores everything in the reader's own browser. There is no server and no account, and no data leaves the reader's computer.
 
-You can try every feature in the [example book](https://omarkammouh.github.io/sphinx-persistence-example/main/). Its source is in the [sphinx-persistence-example](https://github.com/omarkammouh/sphinx-persistence-example) repository.
+You can try every feature in the [example book](https://teachbooks.io/sphinx-persistence-example/main/). Its source is in the [sphinx-persistence-example](https://github.com/TeachBooks/sphinx-persistence-example) repository.
 
 ## Installation
 
@@ -66,9 +66,39 @@ Turn it off with `persistence_questions: false`.
 
 Many books contain small exercises written directly in HTML, such as sorting, matching and click-to-classify exercises. Normally another script cannot save these, because each activity keeps its state in its own code. This extension records the clicks a reader makes inside such an activity. When the reader reloads the page, the extension replays those clicks, and the activity rebuilds itself step by step. If the reader had pressed Check, the graded result comes back as well. You do not need to change the activities themselves.
 
-An activity must sit inside an HTML element with an id, for example `<div id="sorting-exercise">`. The extension uses that id to know which activity a click belongs to. Clicks in an activity without such an id are not saved. Give every activity its own id, and keep the id the same in later versions of your book. If the id changes, readers lose their saved work in that activity.
+To know which activity a click belongs to, the extension uses the HTML `id` of the activity. This is a name that you choose and use only once on the page, for example `<div id="sorting-exercise">`. In MyST, you can add the id with a `div` around the activity:
 
-Turn it off with `persistence_activities: false`. To skip single activities, such as timed games, list their ids in `persistence_activity_exclude_ids`. To skip part of a page, such as a deck of flip cards that should always open face up, put `data-persistence="off"` on an element around it. Both settings also stop clicks that an older version of the book saved from being replayed.
+````md
+::::{div}
+:name: sorting-exercise
+
+```{raw} html
+<!-- your activity -->
+```
+::::
+````
+
+Give each activity its own id, and keep it the same in later versions of your book. If an activity does not have an id, the clicks are saved under the heading above it. Readers then lose their work in that activity when you change the heading. The clicks are not saved if there is also a canvas under that heading. Form fields, live code cells, and quizzes do not need an id.
+
+#### Leave an activity out of saving
+
+Some activities should start again on every visit, such as a timed game. You can leave an activity out in two ways.
+
+If the activity has an id, add the id to this list in your `_config.yml`:
+
+```yaml
+persistence_activity_exclude_ids: ["timed-game"]
+```
+
+You can also put `data-persistence="off"` on an element around the activity. The form fields inside it are then not saved either:
+
+```html
+<div data-persistence="off">
+  <!-- your activity -->
+</div>
+```
+
+To turn saving off for all HTML activities, set `persistence_activities: false`.
 
 ## Export, Import and Reset
 
@@ -123,7 +153,7 @@ With `persistence_activity_reset: true`, every learning activity that is written
 You can also put a checkbox anywhere in your text. Type it in a Markdown page or in a Markdown cell of a notebook:
 
 ```md
-Install Mesa {checkmark}`Installed` before you continue.
+Install Python {checkmark}`Installed` before you continue.
 
 {checkmark}`Mark part 1 as done <part-1>`
 ```
@@ -148,7 +178,7 @@ Each item below was tested in a TeachBooks book: the item was filled in or click
 | Sliders, number, date and colour fields | Canvas animations and games, on purpose: they start again |
 | Code edited in live code cells | The output of code cells: run the cell again to see it |
 | TeachBooks-Questions answers: single choice, several choices, text and math answers | Which tab of a tab set is open, and whether a dropdown (`{dropdown}`) is open |
-| HTML activities that the reader works with by clicking, also when the activity shuffles its items on each load | |
+| HTML activities that the reader works with by clicking, also when the activity shuffles its items on each load | HTML activities in the output of a code cell, also with an id |
 | "Mark as done" checkboxes, checkboxes in the text, the page checkbox and the sidebar circles | |
 
 An HTML activity is saved through the reader's clicks, so an activity that the reader works with by dragging or typing into elements that are not form fields loses that work. Form fields inside an activity are saved like any other form field. Interactive widgets in live code (ipywidgets) were not tested.
@@ -172,7 +202,7 @@ Keep the ID or deployed book root stable: changing it starts a separate storage 
 ### Changes to your book
 
 - A saved code edit belongs to the cell's position on the page. If you add or remove a code cell above it, the extension skips the old edit, so the reader does not see it in the wrong cell, but the edit is lost.
-- A saved quiz answer, activity or checkbox belongs to the page path and its own id or title. If you rename a page, an activity id or an activity title, readers lose what they saved there.
+- Other saved work belongs to the page path and to its own id, name or title. If you rename a page or change one of these, readers lose what they saved there.
 
 ### Theme
 
@@ -226,7 +256,7 @@ The JavaScript files are in `src/sphinx_persistence/static/`. Sphinx serves the 
 pip install --force-reinstall --no-deps /path/to/sphinx-persistence
 ```
 
-The [example book](https://github.com/omarkammouh/sphinx-persistence-example) is a good place to test a change, because it uses every feature on a small number of pages.
+The [example book](https://github.com/TeachBooks/sphinx-persistence-example) is a good place to test a change, because it uses every feature on a small number of pages.
 
 ## Licence
 

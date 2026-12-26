@@ -279,7 +279,7 @@ class BookProgressManager {
             top: 80px;
             left: 50%;
             transform: translateX(-50%);
-            background: ${type === 'error' ? 'var(--abm-danger,#B3261E)' : 'var(--abm-success,#006B54)'};
+            background: ${type === 'error' ? 'var(--sphinx-persistence-danger,#B3261E)' : 'var(--sphinx-persistence-success,#006B54)'};
             color: white;
             padding: 10px 15px;
             border-radius: 4px;
@@ -313,7 +313,7 @@ class BookProgressManager {
             left: 50%;
             transform: translate(-50%, -50%);
             background: white;
-            border: 2px solid var(--abm-border,#B3E0F2);
+            border: 2px solid var(--sphinx-persistence-border,#B3E0F2);
             border-radius: 8px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.3);
             z-index: 10001;
@@ -323,26 +323,26 @@ class BookProgressManager {
         `;
 
         dialog.innerHTML = `
-            <h3 style="margin-top: 0; color: var(--abm-ink,#0C2340);">Reset Options</h3>
+            <h3 style="margin-top: 0; color: var(--sphinx-persistence-ink,#0C2340);">Reset Options</h3>
             <p style="color: #666; margin: 15px 0;">What would you like to reset?</p>
             <p style="color: #888; font-size: 13px; margin: 10px 0; padding: 8px; background: #f8f9fa; border-radius: 4px;">
                 ⚠️ This clears your saved progress: form inputs, answers, and live-code cells. This cannot be undone.
             </p>
             <div style="margin: 20px 0;">
                 <button onclick="if(window.dataManager) { window.dataManager.resetCurrentPage(); } this.closest('.reset-dialog').remove(); document.querySelector('.reset-backdrop')?.remove();" 
-                        style="background: var(--abm-hint,#A63D18); color: #fff; border: none; padding: 10px 20px; margin: 5px; border-radius: 5px; cursor: pointer; font-weight: 500;">
+                        style="background: var(--sphinx-persistence-hint,#A63D18); color: #fff; border: none; padding: 10px 20px; margin: 5px; border-radius: 5px; cursor: pointer; font-weight: 500;">
                     📄 Current Page Only
                 </button>
             </div>
             <div style="margin: 20px 0;">
                 <button onclick="if(window.dataManager) { window.dataManager.resetEntireBook(); } this.closest('.reset-dialog').remove(); document.querySelector('.reset-backdrop')?.remove();" 
-                        style="background: var(--abm-danger,#B3261E); color: white; border: none; padding: 10px 20px; margin: 5px; border-radius: 5px; cursor: pointer; font-weight: 500;">
+                        style="background: var(--sphinx-persistence-danger,#B3261E); color: white; border: none; padding: 10px 20px; margin: 5px; border-radius: 5px; cursor: pointer; font-weight: 500;">
                     🗑️ Entire Book
                 </button>
             </div>
             <div style="margin: 20px 0 0 0;">
                 <button onclick="this.closest('.reset-dialog').remove(); document.querySelector('.reset-backdrop')?.remove();" 
-                        style="background: var(--abm-muted,#5C5C5C); color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">
+                        style="background: var(--sphinx-persistence-muted,#5C5C5C); color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">
                     Cancel
                 </button>
             </div>

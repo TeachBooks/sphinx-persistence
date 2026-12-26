@@ -1,14 +1,14 @@
 /**
  * Interactive-activity persistence (pluggable, zero-touch).
  *
- * The book has bespoke `{raw} html` Learning Activities (classify,
- * match, order, fill-the-gap quizzes, selection sandboxes, …). Each keeps the
+ * A book can contain activities written in `{raw} html` (classify, match,
+ * order, fill-the-gap quizzes, selection sandboxes, …). Each keeps the
  * reader's answer in PRIVATE JavaScript closure variables (`var assigned=[];
  * var checked=false;`) that no outside code can read, so data-manager.js (which
  * only sees native form controls) and the {question} adapter cannot persist them.
  *
  * Rather than inject a save/restore hook into every widget (which would scatter
- * persistence code across dozens of pages), this single file reconstructs a
+ * persistence code across the pages), this single file reconstructs a
  * activity's private state the only way possible from the outside: it RECORDS the
  * reader's real clicks inside an activity, and on reload REPLAYS them through the
  * activity's OWN event handlers. Replaying the clicks re-runs exactly the code the
@@ -20,7 +20,7 @@
  *   - Records trusted clicks on interactive controls (buttons / role=button /
  *     [onclick] / cursor:pointer elements) inside the article body.
  *   - The activity is keyed by the OUTERMOST `div[id]` wrapping the control (the
- *     author-given widget id, e.g. #bm). Content sections are <section> tags, so
+ *     author-given widget id, e.g. #sorting). Content sections are <section> tags, so
  *     that outermost div[id] is always the widget wrapper, never a theme wrapper.
  *   - EXCLUDED automatically: native form controls (input/select/textarea/label
  *    , data-manager.js owns those), navigation links, the persistence toolbar,
@@ -55,7 +55,7 @@
   // Framework components OTHER scripts already own, or that are deliberately not
   // persisted, replaying clicks into these would fight the owning system:
   //   .multiple-choice / .short-answer -> teachbook-questions-persistence.js
-  //   .sd-tab-set                      -> js/tabset-reset.js (reset to default on load)
+  //   .sd-tab-set                      -> tab sets (the open tab is not persisted)
   //   .sd-dropdown / details / summary / .toggle-button -> collapsibles (open-state
   //                                       is intentionally not persisted)
   //   .cell / .thebe                   -> live code cells (thebe-code-persistence.js)
@@ -80,7 +80,7 @@
    * The activity root for a control = the OUTERMOST div[id] between it and the
    * article. Sections are <section> tags (not div), and there is no div[id]
    * wrapping the whole article, so this is reliably the author's activity div
-   * (e.g. #bm), not an inner container (#bm-rows) and not a page wrapper.
+   * (e.g. #sorting), not an inner container (#sorting-rows) and not a page wrapper.
    * Falls back to the innermost id'd ancestor (e.g. a <section id>) for the few
    * widgets that aren't wrapped in their own div[id] (e.g. an admonition
    * containing a "Count my score" button).

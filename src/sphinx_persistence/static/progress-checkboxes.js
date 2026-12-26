@@ -130,7 +130,7 @@
      *
      * A Learning Activity is normally a self-contained {raw} html activity
      * wrapped in <div id="…"> whose title is a non-heading leaf (e.g.
-     * <div class="schw-h">), so the nearest div[id] ancestor IS the activity card,
+     * <div class="la-title">), so the nearest div[id] ancestor IS the activity card,
      * drop the control just beneath it. The rare
      * Markdown-heading activity has no such wrapper, so fall back to the end of
      * its enclosing <section>. Keeping the control OUTSIDE the widget wrapper also
@@ -198,7 +198,7 @@
     /**
      * Put the activity back in its state at page load: fetch this page again,
      * take the clean copy of the activity, swap it in and run its scripts. The
-     * page's load-time fixes (accessibility-fixes.js) run again on the new copy.
+     * event sphinx-persistence:activity-reset lets the book prepare the new copy.
      * Resolves true on success, false when the page reloads instead.
      */
     function resetInPlace(id) {
@@ -217,7 +217,6 @@
                     s.replaceWith(run);
                 });
                 try { if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([node]); } catch (e) {}
-                try { if (window.abmApplyAccessibilityFixes) window.abmApplyAccessibilityFixes(); } catch (e) {}
                 document.dispatchEvent(new CustomEvent('sphinx-persistence:activity-reset', { detail: { id: id } }));
                 var title = node.querySelector('.la-title') || node;
                 if (!title.hasAttribute('tabindex')) title.setAttribute('tabindex', '-1');
@@ -484,23 +483,23 @@
             '  border-radius:999px;font-size:.85rem;line-height:1.2;cursor:pointer;',
             '  user-select:none;background:var(--pst-color-surface,#f6f8fa);',
             '  color:var(--pst-color-text-base,#333);transition:background .15s,border-color .15s;}',
-            '.progress-check:hover{border-color:var(--abm-primary,#00A6D6);}',
-            '.progress-check__box{margin:0;cursor:pointer;width:1rem;height:1rem;accent-color:var(--abm-primary,#00A6D6);}',
-            '.progress-check.is-checked{background:rgba(0,166,214,.14);border-color:var(--abm-primary,#00A6D6);color:var(--abm-primary-dark,#0C2340);}',
+            '.progress-check:hover{border-color:var(--sphinx-persistence-primary,#00A6D6);}',
+            '.progress-check__box{margin:0;cursor:pointer;width:1rem;height:1rem;accent-color:var(--sphinx-persistence-primary,#00A6D6);}',
+            '.progress-check.is-checked{background:rgba(0,166,214,.14);border-color:var(--sphinx-persistence-primary,#00A6D6);color:var(--sphinx-persistence-primary-dark,#0C2340);}',
             '.progress-check.is-checked .progress-check__label{font-weight:600;}',
             '.progress-check--page{margin-top:1.5rem;}',
             // Checkboxes typed by the author: alone in a paragraph, or inside a sentence
             '.progress-check--part{margin:.5rem 0 0;}',
             '.progress-check--inline{margin:.1rem .15rem;padding:.1rem .55rem;}',
-            '.progress-page{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--abm-border,#e1e4e8);}',
+            '.progress-page{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--sphinx-persistence-border,#e1e4e8);}',
             // End-of-activity action bar: "Mark as done" + "Reset" together
             '.progress-actions{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1rem;}',
             '.progress-actions .progress-check{margin:0;}',
             '.progress-reset{display:inline-flex;align-items:center;gap:.3rem;padding:.32rem .72rem;',
-            '  border:1px solid var(--abm-border,#d0d7de);border-radius:999px;font-size:.8rem;line-height:1.2;',
-            '  cursor:pointer;user-select:none;background:var(--abm-surface-2,#fff);color:var(--abm-muted,#5C5C5C);',
-            '  font-family:var(--abm-font,inherit);transition:background .15s,border-color .15s,color .15s;}',
-            '.progress-reset:hover{border-color:var(--abm-primary,#00A6D6);color:var(--abm-primary-strong,#006BAE);background:var(--abm-panel,#EAF4FB);}',
+            '  border:1px solid var(--sphinx-persistence-border,#d0d7de);border-radius:999px;font-size:.8rem;line-height:1.2;',
+            '  cursor:pointer;user-select:none;background:var(--sphinx-persistence-surface-2,#fff);color:var(--sphinx-persistence-muted,#5C5C5C);',
+            '  font-family:var(--sphinx-persistence-font,inherit);transition:background .15s,border-color .15s,color .15s;}',
+            '.progress-reset:hover{border-color:var(--sphinx-persistence-primary,#00A6D6);color:var(--sphinx-persistence-primary-strong,#006BAE);background:var(--sphinx-persistence-panel,#EAF4FB);}',
             // Sidebar completion ticks
             '.progress-tick{color:var(--pst-color-primary,#006BAE);font-weight:700;margin-left:.35rem;}',
             // Put every sidebar circle in one column at the right edge of the sidebar.
