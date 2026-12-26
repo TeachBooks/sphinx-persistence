@@ -35,8 +35,8 @@
  * and not injected into the wrong cell. Legacy raw-string values (no envelope)
  * restore as-is with origin unknown, and upgrade to an envelope on the next save.
  *
- * OUT OF SCOPE: kernel-side interactive state, ipywidgets sliders/buttons, Mesa
- * model objects, matplotlib figures, is NOT persisted. It lives in the Pyodide
+ * OUT OF SCOPE: kernel-side interactive state, ipywidgets sliders/buttons, Python
+ * objects, matplotlib figures, is NOT persisted. It lives in the Pyodide
  * kernel, not the DOM/localStorage, and is gone on reload. The cell *source* that
  * creates those widgets IS saved, so re-running the cell restores them; that is
  * the intended workflow.

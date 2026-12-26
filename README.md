@@ -123,7 +123,7 @@ With `persistence_activity_reset: true`, every learning activity that is written
 You can also put a checkbox anywhere in your text. Type it in a Markdown page or in a Markdown cell of a notebook:
 
 ```md
-Install Mesa {checkmark}`Installed` before you continue.
+Install Python {checkmark}`Installed` before you continue.
 
 {checkmark}`Mark part 1 as done <part-1>`
 ```
